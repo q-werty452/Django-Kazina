@@ -882,8 +882,9 @@
 
         <div class="footer-col qr-col">
             <h3>Меню в телефоне</h3>
-            <a href="{% url 'qr_menu' %}" class="qr-wrapper">
-                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&color=012217&bgcolor=F5F5DC&data=https://yourwebsite.com/qr-menu" alt="QR Меню" class="qr-code">
+            {% url 'qr_menu' as qr_path %}
+            <a href="{{ qr_path }}" class="qr-wrapper">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&color=012217&bgcolor=F5F5DC&data={{ request.scheme|add:"://"|add:request.get_host|add:qr_path|urlencode:"" }}" alt="QR Меню" class="qr-code">
                 <span class="qr-mobile-text">МЕНЮ</span>
             </a>
             <p class="qr-text">Наведите камеру или<br>нажмите на qr</p>

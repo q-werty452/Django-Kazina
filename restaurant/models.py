@@ -124,5 +124,8 @@ class SiteSettings(models.Model):
         return "Настройки сайта"
 
     def save(self, *args, **kwargs):
+        # настройки всегда одна запись: повторное создание обновляет её, а не падает
         self.pk = 1
+        kwargs.pop('force_insert', None)
+        self._state.adding = False
         super().save(*args, **kwargs)
